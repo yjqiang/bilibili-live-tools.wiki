@@ -5,6 +5,6 @@
 1. rafflehandler.py设计目的是为了处理bilicilent传来的抽奖推送时，不堵塞后续弹幕的接收。  
 1. rafflehandler.py之前还有一个delayraffle，现在已经与bilitimer合并（v4）。
 1. biliconsole.py是另开了一个线程，接受命令输入，作为控制台。  
-1. bilitimer的目的是为了把task、silver等日常任务按照设定时间依次执行，使用delay函数。
+1. bilitimer的目的是为了把task、silver等日常任务按照设定时间依次执行，使用delay函数。之前的设计是在run的时候sleep，但是这样会有麻烦，如果突然来了一个睡眠时间短的，那么无法及时执行；或者多个延迟task同时进入的时候，可能会随机get一个，然后sleep掉长时间。而且看起来挺恶心的，真的。  
 1. configloader是把toml文件导入或导出，作为配置文件模块。
 
